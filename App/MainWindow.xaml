@@ -1,0 +1,173 @@
+<Window x:Class="AcPure.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AC Pure Setup" Width="930" Height="760" MinWidth="680" MinHeight="540"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#14283B" Padding="24,18">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="AC Pure Setup" Foreground="White" FontSize="29" FontWeight="SemiBold"/>
+                    <TextBlock Text="Assetto Corsa de Steam · Pure 3.21 y Custom Shaders Patch" Foreground="#B9D3DF" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Background="#E3ECF1" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Padding="24,11">
+            <TextBlock x:Name="Status" Text="Buscando Assetto Corsa…" AutomationProperties.LiveSetting="Polite"/>
+        </Border>
+        <TabControl x:Name="Tabs" Margin="22,15,22,14" Background="Transparent" BorderThickness="0">
+            <TabItem Header="Diagnóstico">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Carpeta del juego"/>
+                                <TextBlock x:Name="GamePath" Text="Buscando en las bibliotecas de Steam…" Style="{StaticResource MutedText}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="Candidates" Visibility="Collapsed" Margin="0,0,0,8"
+                                          AutomationProperties.Name="Bibliotecas de Steam detectadas" SelectionChanged="CandidateChanged"/>
+                                <WrapPanel Margin="0,8,0,-8">
+                                    <Button x:Name="ScanButton" Content="Diagnosticar" Style="{StaticResource Primary}" Click="ScanClick"/>
+                                    <Button Content="Elegir carpeta…" Click="FolderClick"/>
+                                    <Button Content="Exportar diagnóstico…" Click="ReportClick"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Archivos y selección actual"/>
+                                <TextBlock x:Name="CspStatus" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="PureStatus" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="WeatherStatus" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="SolStatus" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="FilterStatus" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="GameStatus" FontWeight="SemiBold" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Expander Header="Ajustes visuales leídos de la configuración">
+                                <TextBlock x:Name="VisualStatus" Margin="17,9,0,0" Style="{StaticResource MutedText}"/>
+                            </Expander>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Config de BRUNO">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Ajustes de BRUNO"/>
+                                <TextBlock Text="Pure 3.21 Gamma · CSP Preview 675 · Realism Ultra"
+                                           Foreground="{StaticResource Accent}" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <TextBlock Style="{StaticResource MutedText}" Text="El EXE ya trae el perfil de BRUNO. Puedes guardar una copia del JSON o preparar su instalación directamente desde aquí."/>
+                                <WrapPanel Margin="0,14,0,-8">
+                                    <Button Content="Descargar config de BRUNO" Click="SaveBrunoClick"/>
+                                    <Button Content="Cargar/instalar config de BRUNO" Style="{StaticResource Primary}" Click="SetupBrunoClick"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Paquetes para reproducir el perfil"/>
+                                <TextBlock Style="{StaticResource MutedText}" Text="Para instalar Pure con este perfil, el equipo debe tener el CSP Preview 675 de referencia. Coloca tu ZIP oficial de Pure 3.21 Highres junto al EXE, en la carpeta Paquetes o en Descargas. Si ya tienes Pure, la app compara los ajustes instalados. Para seleccionar Realism Ultra, necesita encontrar el filtro y el script correspondientes."/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Paquetes y perfil">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Replicar un perfil"/>
+                                <TextBlock Style="{StaticResource MutedText}" Text="Pon AC-Pure-perfil.json y tus ZIP oficiales autorizados junto al EXE o en la carpeta Paquetes. La app busca el ZIP Pure 3.21 Highres también en Descargas y prepara un solo plan cuando reconoce la combinación."/>
+                                <Button Content="Preparar instalación del perfil…" Style="{StaticResource Primary}" HorizontalAlignment="Left"
+                                        Margin="0,12,0,0" Click="SetupProfileClick"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="CSP público y clima estándar"/>
+                                <TextBlock Style="{StaticResource MutedText}" Text="La app puede descargar CSP 0.2.11 directamente de AC Stuff. En una instalación limpia, la vista previa incluye el clima estándar cuando la carpeta de configuración admite escritura."/>
+                                <WrapPanel Margin="0,12,0,-8">
+                                    <Button Content="Descargar y preparar CSP…" Style="{StaticResource Primary}" Click="DownloadCspClick"/>
+                                    <Button Content="Usar ZIP local de CSP…" Click="CspClick"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Pure 3.21 y CSP Preview"/>
+                                <TextBlock Style="{StaticResource MutedText}" Text="Revisa tu ZIP de Peter Boese o de x4fab. Para combinaciones que requieren revisión, sigue Guía y prueba."/>
+                                <WrapPanel Margin="0,12,0,-8">
+                                    <Button Content="Revisar ZIP de Pure…" Click="PureClick"/>
+                                    <Button Content="Revisar otro ZIP de CSP…" Click="OtherCspClick"/>
+                                    <Button Content="Abrir publicación de Pure" Tag="https://www.patreon.com/posts/pure-3-21-153097210" Click="LinkClick"/>
+                                    <Button Content="Abrir CSP Preview" Tag="https://www.patreon.com/x4fab/posts" Click="LinkClick"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Compartir los ajustes con un amigo"/>
+                                <TextBlock Style="{StaticResource MutedText}" Text="El perfil JSON contiene versiones y ajustes seleccionados. En el otro PC, diagnostica e importa el perfil. La vista previa muestra qué cambia y qué falta comprobar."/>
+                                <WrapPanel Margin="0,12,0,-8">
+                                    <Button Content="Exportar perfil…" Click="ExportProfileClick"/>
+                                    <Button Content="Comparar perfil…" Click="ImportProfileClick"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Restauración"/>
+                                <TextBlock Style="{StaticResource MutedText}" Text="Elige un respaldo de esta carpeta del juego. Se conservarán los archivos editados después de aplicar los cambios."/>
+                                <Button Content="Restaurar…" HorizontalAlignment="Left" Margin="0,12,0,0" Click="RestoreClick"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Guía y prueba">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Elige la combinación de clima"/>
+                                <TextBlock Style="{StaticResource MutedText}"><Run FontWeight="SemiBold" Text="CSP público · "/><Run Text="AC Stuff indica Assetto Corsa 1.16.3/4 de 64 bits y Visual C++ 2015 (x86). Para la opción gratuita, usa Weather Style: Default y el controlador Default."/></TextBlock>
+                                <TextBlock Style="{StaticResource MutedText}" Margin="0,7,0,0"><Run FontWeight="SemiBold" Text="Pure Gamma · "/><Run Text="Requiere CSP con Weather FX. La parte pública de la publicación no especifica un mínimo para Gamma 3.21. Comprueba la combinación en el juego."/></TextBlock>
+                                <TextBlock Style="{StaticResource MutedText}" Margin="0,7,0,0"><Run FontWeight="SemiBold" Text="Pure LCS · "/><Run Text="Peter Boese indica CSP 0.3.302 o posterior para el postprocesado LCS revisado. Cita pruebas con CSP 0.3.322 y Pure 3.20."/></TextBlock>
+                                <TextBlock Style="{StaticResource MutedText}" Margin="0,7,0,0"><Run FontWeight="SemiBold" Text="Opciones · "/><Run Text="Rain FX, HDR y filtros de terceros tienen requisitos propios. Pure Planner se usa para controlar secuencias de clima. Consulta al autor antes de activar funciones Preview."/></TextBlock>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Instalar Pure con la guía de Peter Boese"/>
+                                <TextBlock Style="{StaticResource MutedText}">
+                                    <Run Text="1. En Content Manager comprueba Settings → Content Manager → General y apunta a la carpeta que contiene acs.exe."/><LineBreak/>
+                                    <Run Text="2. Cierra el juego y Content Manager. Abre el ZIP oficial en 7-Zip y sigue el capítulo Install Pure. La edición Highres revisada contiene apps, content, extension y system dentro de la carpeta del paquete."/><LineBreak/>
+                                    <Run Text="3. Revisa los archivos en una carpeta temporal antes de copiar las cuatro carpetas a la raíz del juego. El ZIP trae recursos de clima con prefijo sol_. Si usas Sol o filtros personalizados, respalda y revisa las coincidencias antes de reemplazar. Consulta al autor ante una colisión."/><LineBreak/>
+                                    <Run Text="4. Vuelve a abrir Content Manager. En Settings → Custom Shaders Patch → Weather FX, marca Active y elige Pure Gamma o Pure LCS en Weather Style. En Drive → Weather, elige Pure como Weather controller para probar con Pure Planner. Vuelve a diagnosticar."/>
+                                </TextBlock>
+                                <WrapPanel Margin="0,12,0,-8">
+                                    <Button Content="Vídeo oficial de instalación" Tag="https://vimeo.com/1059224326/48e6cf0dce" Click="LinkClick"/>
+                                    <Button Content="Publicación de Pure 3.21" Tag="https://www.patreon.com/posts/pure-3-21-153097210" Click="LinkClick"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="Comprobar dentro del juego"/>
+                                <TextBlock Style="{StaticResource MutedText}" Text="Abre una Práctica offline en Monza con un auto base, con el estilo Pure elegido y el controlador Pure. En pista, abre Pure Config y Pure Planner. En Pure Planner aplica un cambio de cielo claro a cubierto y comprueba que se refleja en el circuito sin errores de Weather FX. Registra el resultado aquí."/>
+                                <WrapPanel Margin="0,12,0,-8">
+                                    <Button Content="Vi cargar el clima de Pure" Click="PassedClick"/>
+                                    <Button Content="Falló la prueba" Click="FailedClick"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
