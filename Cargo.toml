@@ -1,0 +1,25 @@
+[package]
+name = "ac-pure-setup-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "Asistente Windows para Assetto Corsa, CSP, Pure y el perfil de BRUNO"
+publish = false
+
+[dependencies]
+dirs = "6"
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "default_fonts", "glow", "links"] }
+rfd = { version = "0.18", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10.9"
+tempfile = "3"
+ureq = { version = "3.6", default-features = false, features = ["native-tls"] }
+winreg = "0.56"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Diagnostics_ToolHelp", "Win32_Storage_FileSystem"] }
+zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs", "lzma"] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

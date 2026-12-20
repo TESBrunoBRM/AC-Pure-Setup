@@ -1,0 +1,4 @@
+/target/
+*.pfx
+*.p12
+*.zip
